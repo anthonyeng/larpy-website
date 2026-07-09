@@ -862,6 +862,9 @@
         @media (max-width: 980px) {
             .hero-grid { grid-template-columns: 1fr; gap: 24px; text-align: center; }
             .hero-copy { padding-bottom: 0; }
+            /* The 14ch cap keeps the desktop headline to three lines, but once
+               the hero centres its text that narrow box throws it off-centre. */
+            .hero h1 { max-width: none; }
             .hero-sub { margin-left: auto; margin-right: auto; }
             .hero-actions { justify-content: center; }
             .hero-visual { margin-top: 24px; }
@@ -899,12 +902,36 @@
                 pointer-events: auto;
             }
             .nav-links a { padding: 13px 14px; font-size: 16px; }
-            .nav-links a.nav-cta { margin: 10px 0 0; text-align: center; }
+            .nav-links a.nav-cta {
+                margin: 10px 0 0;
+                text-align: center;
+                min-height: 46px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
             .menu-btn { display: inline-flex; }
             .site-nav.menu-open {
                 background: rgba(10, 31, 71, 0.97);
                 border-bottom-color: transparent;
             }
+
+            /* Footer links were 17px tall — below the 44px touch target Apple
+               asks for and the 24px WCAG 2.5.5 minimum. Give them real height
+               without changing how they look. */
+            .footer-col li { margin-bottom: 0; }
+            .footer-col a,
+            .footer-legal-links a {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+            }
+            .footer-legal { justify-content: flex-start; gap: 4px 22px; }
+            .footer-legal-links { gap: 4px 22px; flex-wrap: wrap; }
+
+            /* Brand lockup was 38px and the hamburger 42px. */
+            .brand { min-height: 44px; }
+            .menu-btn { width: 44px; height: 44px; }
         }
 
         @media (max-width: 560px) {
@@ -914,6 +941,37 @@
             .hero { padding-top: 124px; }
             .hero-stat-value { font-size: 27px; }
             .cta-card { padding: 56px 24px; }
+
+            /* Once every grid is a single column the page gets very tall, so
+               tighten the vertical rhythm rather than scrolling past dead space. */
+            section { padding: 60px 0; }
+            .audience { padding-top: 60px; padding-bottom: 32px; }
+            .container { padding: 0 20px; }
+            .gallery-grid { gap: 44px; }
+            .live-grid, .privacy-grid { gap: 36px; }
+
+            /* Thumb-friendly: stack the hero buttons full width instead of
+               leaving two half-width targets side by side. */
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                margin-bottom: 30px;
+            }
+            .hero-actions .btn { width: 100%; justify-content: center; }
+
+            /* 12px uppercase is hard to read on a phone. */
+            .hero-stat-label { font-size: 12.5px; }
+            .footer-disclaimer { font-size: 13px; }
+        }
+
+        @media (max-width: 380px) {
+            /* iPhone SE / mini: the headline is the only thing that still
+               crowds its box at 38px. */
+            .hero h1 { font-size: 33px; }
+            .hero-sub { font-size: 16px; }
+            .container { padding: 0 16px; }
+            .cta-card { padding: 48px 20px; }
         }
 
         /* ============ Reduced motion ============ */
