@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "larpy-website",
+  "compatibility_date": "2026-07-09",
+
+  // Static-asset-only Worker: no `main` script, Cloudflare serves `public/`
+  // directly from its edge. Keeping the site in `public/` rather than the repo
+  // root means .git and the workflow config are never uploaded.
+  "assets": {
+    "directory": "./public"
+  }
+}
