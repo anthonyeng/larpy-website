@@ -5,22 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Larpy — The Fictional Banking Prop App for Film, Theater &amp; Roleplay</title>
     <meta name="description" content="Larpy is a prop app that renders a convincing, fully fictional mobile-banking interface for films, theater, LARP, and content creation. Real market data, fictional portfolio. Nothing is real money.">
-    <link rel="canonical" href="https://anthonyeng.github.io/larpy-website/">
+    <link rel="canonical" href="https://startlarpy.com/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Larpy — The Fictional Banking Prop App">
     <meta property="og:description" content="A convincing, fully fictional banking interface for film, theater, LARP, and content creation. Real market data, fictional portfolio.">
-    <meta property="og:image" content="https://anthonyeng.github.io/larpy-website/screenshots/home.png">
-    <meta property="og:url" content="https://anthonyeng.github.io/larpy-website/">
+    <meta property="og:image" content="https://startlarpy.com/screenshots/home.png">
+    <meta property="og:url" content="https://startlarpy.com/">
     <meta property="og:site_name" content="Larpy">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Larpy — The Fictional Banking Prop App">
     <meta name="twitter:description" content="A convincing, fully fictional banking interface for film, theater, LARP, and content creation. Real market data, fictional portfolio.">
-    <meta name="twitter:image" content="https://anthonyeng.github.io/larpy-website/screenshots/home.png">
+    <meta name="twitter:image" content="https://startlarpy.com/screenshots/home.png">
 
+    <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -128,17 +130,23 @@
             letter-spacing: -0.01em;
         }
         .brand-mark {
-            width: 34px; height: 34px;
-            border-radius: 9px;
-            background: linear-gradient(140deg, var(--accent), #4d8bef);
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            /* The Larpy mark is blue-on-white, matching the iOS app icon, so it
+               sits on a white tile rather than the navy nav directly. */
+            background: #fff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
-            font-weight: 800;
-            font-size: 17px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
             flex-shrink: 0;
+            overflow: hidden;
+        }
+        .brand-mark img {
+            /* Mark is 1.36:1, so size by width and let height follow. */
+            width: 30px;
+            height: auto;
+            display: block;
         }
         .nav-links {
             display: flex;
@@ -931,7 +939,7 @@
         <nav class="site-nav" id="siteNav" aria-label="Main">
             <div class="nav-inner">
                 <a href="#top" class="brand" aria-label="Larpy home">
-                    <span class="brand-mark" aria-hidden="true">L</span>
+                    <span class="brand-mark" aria-hidden="true"><img src="logo-mark.png" width="120" height="88" alt=""></span>
                     Larpy
                 </a>
                 <ul class="nav-links" id="navLinks">
@@ -1235,7 +1243,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="#top" class="brand" aria-label="Larpy home">
-                        <span class="brand-mark" aria-hidden="true">L</span>
+                        <span class="brand-mark" aria-hidden="true"><img src="logo-mark.png" width="120" height="88" alt=""></span>
                         Larpy
                     </a>
                     <p>A fictional banking prop app for live-action roleplay, film, theater, and content creation. Not a real financial service.</p>

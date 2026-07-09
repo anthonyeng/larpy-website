@@ -8,12 +8,17 @@ financial service, and it must never be used to deceive anyone.
 
 ## Live URLs
 
-These are the URLs submitted to App Store Connect:
+The site is served from Cloudflare Workers at **https://startlarpy.com**, which is
+canonical. These are the URLs submitted to App Store Connect:
 
 | Purpose | URL |
 | --- | --- |
-| Marketing URL | https://anthonyeng.github.io/larpy-website/ |
-| Privacy Policy URL | https://anthonyeng.github.io/larpy-website/privacy.html |
+| Marketing URL | https://startlarpy.com/ |
+| Privacy Policy URL | https://startlarpy.com/privacy.html |
+
+The Worker also answers on `larpy-website.etabbak.workers.dev`, and a copy is
+published to GitHub Pages. Both are mirrors — every page carries a `canonical`
+tag pointing at `startlarpy.com`, so search engines credit the custom domain.
 
 ## Contents
 
@@ -43,5 +48,11 @@ directly — the scroll reveals and the balance count-up don't run from `file://
 
 ## Deployment
 
-Pushing to `main` triggers `.github/workflows/pages.yml`, which publishes the
-repository root to GitHub Pages.
+Cloudflare builds from `main` and runs `npx wrangler deploy`, which reads
+`wrangler.jsonc` and uploads `public/` as static assets. There is no build step.
+
+The site lives in `public/` rather than the repo root specifically so that
+`wrangler` never uploads `.git` to the public edge.
+
+Pushing to `main` also triggers `.github/workflows/pages.yml`, which mirrors
+`public/` to GitHub Pages.

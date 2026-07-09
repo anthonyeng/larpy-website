@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Support — Larpy</title>
     <meta name="description" content="Help Center for Larpy, the fictional banking-interface prop app. FAQs, quick help, and how to contact support.">
-    <link rel="canonical" href="https://anthonyeng.github.io/larpy-website/support.html">
+    <link rel="canonical" href="https://startlarpy.com/support.html">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,11 +76,18 @@
         }
         .nav-logo-icon {
             width: 36px; height: 36px;
-            background: linear-gradient(135deg, var(--accent), var(--navy));
+            /* Blue-on-white mark, matching the iOS app icon. */
+            background: #fff;
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
-            color: #fff; font-weight: 800; font-size: 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
             flex-shrink: 0;
+            overflow: hidden;
+        }
+        .nav-logo-icon img {
+            /* Mark is 1.36:1, so size by width and let height follow. */
+            width: 30px; height: auto;
+            display: block;
         }
         .nav-logo-text {
             font-size: 22px; font-weight: 700;
@@ -376,7 +385,7 @@
     <nav class="site-nav" aria-label="Main navigation">
         <div class="nav-inner">
             <a href="index.html" class="nav-logo" aria-label="Larpy home">
-                <div class="nav-logo-icon" aria-hidden="true">L</div>
+                <div class="nav-logo-icon" aria-hidden="true"><img src="logo-mark.png" width="120" height="88" alt=""></div>
                 <span class="nav-logo-text">Larpy</span>
             </a>
             <ul class="nav-links" id="nav-menu">
@@ -530,7 +539,7 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a href="index.html" class="nav-logo" aria-label="Larpy home">
-                    <div class="nav-logo-icon" aria-hidden="true">L</div>
+                    <div class="nav-logo-icon" aria-hidden="true"><img src="logo-mark.png" width="120" height="88" alt=""></div>
                     <span class="nav-logo-text">Larpy</span>
                 </a>
                 <p>The banking-interface prop for role-play, film, theater, and content creation. Everything is fictional — and everything stays on your device.</p>
