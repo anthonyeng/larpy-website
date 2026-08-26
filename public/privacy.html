@@ -380,7 +380,7 @@
 
     <header class="page-hero">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: January 2026</p>
+        <p class="last-updated">Last updated: August 2026</p>
     </header>
 
     <main class="content">
@@ -421,11 +421,13 @@
 
             <section class="reveal">
                 <h2>4. Network Requests &amp; Third-Party Market-Data APIs</h2>
-                <p>Larpy is <strong>not</strong> fully offline. So that a story set today moves with today's market, the app fetches <strong>publicly available market prices</strong> from three third-party APIs:</p>
+                <p>Larpy is <strong>not</strong> fully offline. So that a story set today moves with today's market, the app fetches <strong>publicly available market prices</strong> from third-party APIs, and loads the logo images shown beside coins and tickers. This is the complete list of hosts the app contacts:</p>
                 <ul class="api-table">
                     <li><strong>CoinGecko</strong> <span class="api-host">api.coingecko.com</span><br>Public cryptocurrency prices. Requests contain only public coin identifiers (e.g. "bitcoin").</li>
                     <li><strong>Finnhub</strong> <span class="api-host">finnhub.io</span><br>Public real-time stock quotes. Requests contain only public ticker symbols (e.g. "AAPL").</li>
                     <li><strong>Yahoo Finance</strong> <span class="api-host">query1.finance.yahoo.com</span><br>Public historical price-chart data. Requests contain only public ticker symbols.</li>
+                    <li><strong>Clearbit Logo</strong> <span class="api-host">logo.clearbit.com</span><br>Company logo images shown beside stock tickers. Requests contain only the public web domain of the listed company (e.g. "apple.com").</li>
+                    <li><strong>GitHub</strong> <span class="api-host">raw.githubusercontent.com</span><br>Cryptocurrency icon images from a public open-source icon set. Requests contain only a public coin symbol (e.g. "btc").</li>
                 </ul>
                 <p>These requests contain <strong>no personal data</strong> — no names, no identifiers we assign, and nothing you have entered into the app. However, as with any internet connection, your device's <strong>IP address is necessarily visible</strong> to these providers when the requests are made, and each provider handles such connections under its own privacy policy. If you use the app without an internet connection, no requests are made and cached or placeholder prices are shown instead.</p>
             </section>
@@ -448,12 +450,7 @@
 
             <section class="reveal">
                 <h2>7. Notifications</h2>
-                <p>If you enable notifications, Larpy uses Apple's local notification system to schedule alerts on your device. These notifications are:</p>
-                <ul>
-                    <li>Scheduled and delivered entirely on-device by iOS</li>
-                    <li>Not sent through any external push notification service</li>
-                    <li>Fully customizable and can be disabled at any time</li>
-                </ul>
+                <p>Larpy does not send notifications. It does not use push notifications, does not schedule local notifications, and does not ask for notification permission. The notifications screen inside the app is part of the fiction, like every other figure in it, and nothing on it leaves your device.</p>
             </section>
 
             <section class="reveal">
